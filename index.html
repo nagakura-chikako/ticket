@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チケット帳</title>
+<meta name="apple-mobile-web-app-title" content="チケット帳">
+<meta name="theme-color" content="#8c1c2b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#8c1c2b;color:#fff;font:17px/1.6 -apple-system,"Hiragino Sans",sans-serif;text-align:center}
+img{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+a{display:inline-block;margin-top:20px;padding:12px 24px;border-radius:12px;background:#fff;color:#8c1c2b;font-weight:700;text-decoration:none}
+p{opacity:.85;font-size:14px;margin:14px 0 0}
+</style>
+</head>
+<body>
+<main>
+ <img src="icon-512.png" alt="">
+ <div><a id="go" href="https://claude.ai/artifact/2Jed85aNxVU6cLKvEKsBXG">公演とチケット帳を開く</a></div>
+ <p id="note">このページをホーム画面に追加すると、次からはアイコン一つで開きます。</p>
+</main>
+<script>
+/* Home Screen launcher: opens the private Claude artifact "公演とチケット帳".
+   Only the owner's Claude account can open it; anyone else sees no data. */
+/* Launched from the Home Screen (web-app mode): go straight to the app.
+   Opened in Safari (for setup): stay here so this page, not claude.ai, is what gets added. */
+if(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches){
+ document.getElementById('note').textContent='開いています…';
+ location.replace(document.getElementById('go').href);
+}
+</script>
+</body>
+</html>
